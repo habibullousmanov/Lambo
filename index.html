@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mashina Sotish | Real E'lonlar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f2f2f2; color: #333; }
+
+    header {
+      background: #003366;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    header h1 { font-size: 28px; }
+
+    .container { width: 90%; max-width: 1200px; margin: 20px auto; }
+
+    /* LOGIN */
+    .login-box {
+      max-width: 400px;
+      background: white;
+      margin: 60px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .login-box h2 { margin-bottom: 15px; text-align: center; }
+
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background: #003366;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* FILTER */
+    .filters {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filters input {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      flex: 1;
+    }
+
+    /* FORM */
+    .form-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-group input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #b8b7b7;
+    }
+
+    .form-box button {
+      padding: 12px 20px;
+      background: #003366;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+
+    /* CARS */
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .car {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .car img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .price { font-weight: bold; color: #003366; margin: 5px 0; }
+
+    .car button {
+      width: 100%;
+      padding: 10px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🚘 Mashina Sotish – Real E'lonlar</h1>
+</header>
+
+<!-- LOGIN -->
+<div class="login-box" id="loginBox">
+  <h2>Login</h2>
+  <input type="text" id="username" placeholder="Login" />
+  <input type="password" id="password" placeholder="Parol" />
+  <button onclick="login()">Kirish</button>
+</div>
+
+<div class="container" id="main" style="display:none;">
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <input type="text" id="searchName" placeholder="Mashina nomi" oninput="renderCars()" />
+    <input type="number" id="minPrice" placeholder="Min narx" oninput="renderCars()" />
+    <input type="number" id="maxPrice" placeholder="Max narx" oninput="renderCars()" />
+  </div>
+
+  <!-- ADD CAR -->
+  <div class="form-box">
+    <h3>E'lon qo'shish</h3>
+    <div class="form-group">
+      <input id="name" placeholder="Mashina nomi" />
+      <input id="year" placeholder="Yili" />
+    </div>
+    <div class="form-group">
+      <input id="price" placeholder="Narxi ($)" />
+      <input id="phone" placeholder="Sotuvchi telefon" />
+    </div>
+    <div class="form-group">
+      <input id="image" placeholder="Rasm URL" />
+    </div>
+    <button onclick="addCar()">E'lon joylash</button>
+  </div>
+
+  <!-- CARS -->
+  <div class="cars" id="cars"></div>
+
+</div>
+
+<footer>
+  <p>© 2026 Mashina Sotish</p>
+</footer>
+
+<script>
+  const loginBox = document.getElementById('loginBox');
+  const main = document.getElementById('main');
+  const carsDiv = document.getElementById('cars');
+
+  let cars = [];
+
+  function login() {
+    const u = document.getElementById('username').value;
+    const p = document.getElementById('password').value;
+    if (u && p) {
+      loginBox.style.display = 'none';
+      main.style.display = 'block';
+    } else alert('Login yoki parol xato');
+  }
+
+  function addCar() {
+    const car = {
+      name: name.value,
+      year: year.value,
+      price: Number(price.value),
+      phone: phone.value,
+      image: image.value || 'https://via.placeholder.com/400x200?text=Car'
+    };
+    cars.push(car);     
+    renderCars();
+    name.value = year.value = price.value = phone.value = image.value = '';
+  }
+
+  function renderCars() {
+    carsDiv.innerHTML = '';
+    const s = searchName.value.toLowerCase();
+    const min = minPrice.value || 0;
+    const max = maxPrice.value || Infinity;
+
+    cars
+      .filter(c =>
+        c.name.toLowerCase().includes(s) &&
+        c.price >= min && c.price <= max
+      )
+      .forEach(c => {
+        carsDiv.innerHTML += `
+          <div class="car">
+            <img src="${c.image}">
+            <h3>${c.name} (${c.year})</h3>
+            <p class="price">$${c.price}</p>
+            <p>📞 ${c.phone}</p>
+            <button onclick="alert('Sotuvchi: ${c.phone}')">Sotib olish</button>
+          </div>`;
+      });
+  }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mashina Sotish | Login, Buyer Guide & E'lonlar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<link rel="stylesheet" href="./lambo.css">
+<body>
+
+<header>
+  <h1>🚗 Mashina Sotish Platformasi</h1>
+</header>
+
+<!-- LOGIN PAGE -->
+<div class="login" id="loginBox">
+  <h2>Login</h2>
+  <input type="text" id="loginUser" placeholder="Login" />
+  <input type="password" id="loginPass" placeholder="Parol" />
+  <button onclick="login()">Kirish</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="main" class="hidden">
+
+  <!-- BUYER GUIDE -->
+  <section class="guide">
+    <h2>Lamborghini Huracan – Buyer Guide</h2>
+    <img src="./assets/img/image.png" />
+    <p>Lamborghini Huracan V10 dvigatelli mashhur superkar bo‘lib, tezligi va dizayni bilan ajralib turadi.</p>
+  </section>
+
+  <!-- FILTERS -->
+  <section class="filters">
+    <input type="text" id="search" placeholder="Mashina nomi" />
+    <input type="number" id="minPrice" placeholder="Min narx" />
+    <input type="number" id="maxPrice" placeholder="Max narx" />
+  </section>
+
+  <!-- ADS -->
+  <section class="ads" id="ads"></section>
+
+  <!-- ORDERS -->
+  <section class="guide" id="orders">
+    <h2>🧾 Buyurtmalar (Orders)</h2>
+    <p>Agar mashina sotib olinsa, buyurtmalar shu yerda ko‘rinadi.</p>
+    <div id="orderList"></div>
+  </section>
+</div>
+
+<footer>
+  © 2026 Mashina Sotish
+</footer>
+<script src="./lambo.js"></script>
+
+</body>
+</html>
